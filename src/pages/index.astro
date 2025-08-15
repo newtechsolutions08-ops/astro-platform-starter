@@ -1,21 +1,305 @@
----
-import Layout from '../layouts/Layout.astro';
-import ContextAlert from '../components/ContextAlert.astro';
-import Markdown from '../components/Markdown.astro';
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FirstPass × BrOtp — Internet OTP with Nominee Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="FirstPass delivers OTPs over the internet via BrOtp, with nominee support. Use as a primary channel or run hybrid alongside SMS. SDK for iOS/Android." />
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2">
+                <div class="h-8 w-8 rounded-md bg-emerald-600 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <span class="font-semibold tracking-tight">FirstPass</span>
+                <span class="text-slate-400">×</span>
+                <span class="font-semibold tracking-tight">BrOtp</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a href="#why" class="hover:text-emerald-700">Why</a>
+                <a href="#how" class="hover:text-emerald-700">How it works</a>
+                <a href="#partners" class="hover:text-emerald-700">Partner matrix</a>
+                <a href="#sdk" class="hover:text-emerald-700">SDK</a>
+                <a href="#faq" class="hover:text-emerald-700">FAQ</a>
+            </nav>
+            <a href="#contact" class="hidden sm:inline-flex items-center rounded-lg bg-emerald-600 text-white text-sm px-4 py-2 hover:bg-emerald-700 transition-colors">Talk to us</a>
+        </div>
+    </header>
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+    <!-- Hero -->
+    <section class="max-w-7xl mx-auto px-4 pt-16 pb-12">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight tracking-tighter">Internet‑based OTP with Nominee Support</h1>
+                <p class="mt-4 text-slate-600 text-lg">Deliver OTPs instantly via <span class="font-semibold">BrOtp</span>—use as a complete SMS replacement or run hybrid for seamless fallback. Customers can pre‑authorize nominees to complete verification when they’re unavailable.</p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#sdk" class="rounded-lg bg-emerald-600 text-white px-5 py-3 font-semibold hover:bg-emerald-700 transition-colors">Get the SDK</a>
+                    <a href="#how" class="rounded-lg border border-slate-300 px-5 py-3 font-semibold hover:border-slate-400 hover:bg-white transition-colors">See how it works</a>
+                </div>
+                <p class="mt-4 text-xs text-slate-500">Works with your existing OTP generator. Keep SMS as fallback or remove it entirely.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="text-sm font-medium">Example flow</div>
+                <ol class="mt-3 text-sm space-y-2.5 list-decimal list-inside text-slate-600">
+                    <li>Backend requests OTP (pre‑generated or via FirstPass).</li>
+                    <li>BrOtp delivers to customer instantly (push/in‑app).</li>
+                    <li>No response in 20s → nominee gets it automatically.</li>
+                    <li>First valid verify wins; business gets webhook update.</li>
+                </ol>
+                <div class="mt-5 grid grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">✓ No DLT compliance</div>
+                    <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">✓ Cheaper than SMS</div>
+                    <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">✓ Nominee failover</div>
+                    <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">✓ Audit & webhooks</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
----
+    <!-- Why -->
+    <section id="why" class="max-w-7xl mx-auto px-4 py-10">
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                <h3 class="font-semibold">Faster & cheaper</h3>
+                <p class="mt-2 text-sm text-slate-600">Skip SMS CAPEX and per‑message OPEX. Push/in‑app delivery is near‑instant and essentially free at scale.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                <h3 class="font-semibold">Higher first‑attempt success</h3>
+                <p class="mt-2 text-sm text-slate-600">Nominee verification ensures deliveries and visits complete even when the customer isn’t available.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                <h3 class="font-semibold">Plug into what you have</h3>
+                <p class="mt-2 text-sm text-slate-600">Use your existing OTP generator. Run BrOtp as primary or hybrid alongside SMS.</p>
+            </div>
+        </div>
+    </section>
 
-<Layout title="Welcome to Astro.">
-    <ContextAlert class="mb-8" />
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+    <!-- How it works -->
+    <section id="how" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The Complete Delivery Flow</h2>
+                <p class="mt-4 text-lg text-slate-600">
+                    From your server to your customer's nominee, BrOtp ensures a successful verification every time.
+                </p>
+            </div>
+            <!-- NEW INFOGRAPHIC -->
+            <div class="mt-16">
+                <svg viewBox="0 0 1200 450" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+                        </marker>
+                        <style>
+                            .flow-text { font-family: 'Inter', sans-serif; font-size: 14px; fill: #475569; }
+                            .step-title { font-size: 16px; font-weight: 600; fill: #1e293b; }
+                            .actor-icon { stroke: #059669; stroke-width: 1.5; }
+                            .path-line { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 4; }
+                            .success-path { stroke: #10b981; stroke-width: 2.5; }
+                        </style>
+                    </defs>
+
+                    <!-- Actors -->
+                    <g id="actor-server">
+                        <circle cx="100" cy="100" r="40" fill="#f0fdf4"/>
+                        <circle cx="100" cy="100" r="40" fill="none" stroke="#a7f3d0" stroke-width="2"/>
+                        <path d="M85 90h30M85 100h30M85 110h30" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+                        <text x="100" y="160" text-anchor="middle" class="step-title">1. Your Backend</text>
+                        <text x="100" y="180" text-anchor="middle" class="flow-text">Requests OTP</text>
+                    </g>
+                    <g id="actor-brotp">
+                        <circle cx="350" cy="100" r="40" fill="#f0fdf4"/>
+                        <circle cx="350" cy="100" r="40" fill="none" stroke="#a7f3d0" stroke-width="2"/>
+                        <path d="M340 90 l20 20 m0 -20 l-20 20" class="actor-icon" stroke-width="2.5"/>
+                        <text x="350" y="160" text-anchor="middle" class="step-title">2. BrOtp Delivers</text>
+                        <text x="350" y="180" text-anchor="middle" class="flow-text">via Internet Push</text>
+                    </g>
+                    <g id="actor-customer">
+                        <circle cx="600" cy="100" r="40" fill="#f0fdf4"/>
+                        <circle cx="600" cy="100" r="40" fill="none" stroke="#a7f3d0" stroke-width="2"/>
+                        <path d="M590 110 a15 15 0 0 1 20 0 M592 100 a10 10 0 0 1 16 0 M598 90h4" class="actor-icon" fill="none"/>
+                        <text x="600" y="160" text-anchor="middle" class="step-title">3. To Customer</text>
+                        <text x="600" y="180" text-anchor="middle" class="flow-text">Receives OTP</text>
+                    </g>
+                    <g id="actor-nominee">
+                        <circle cx="850" cy="300" r="40" fill="#f1f5f9"/>
+                        <circle cx="850" cy="300" r="40" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M840 310 a15 15 0 0 1 20 0 M842 300 a10 10 0 0 1 16 0 M848 290h4" stroke="#475569" stroke-width="1.5" fill="none"/>
+                        <text x="850" y="360" text-anchor="middle" class="step-title">4. Nominee Failover</text>
+                        <text x="850" y="380" text-anchor="middle" class="flow-text">If no response</text>
+                    </g>
+                    <g id="actor-webhook">
+                        <circle cx="1100" cy="100" r="40" fill="#f0fdf4"/>
+                        <circle cx="1100" cy="100" r="40" fill="none" stroke="#a7f3d0" stroke-width="2"/>
+                        <path d="M1090 95 l10 10 l10 -15" class="actor-icon" fill="none" stroke-width="2.5"/>
+                        <text x="1100" y="160" text-anchor="middle" class="step-title">5. Status Update</text>
+                        <text x="1100" y="180" text-anchor="middle" class="flow-text">via Webhook</text>
+                    </g>
+
+                    <!-- Flow Lines -->
+                    <path d="M145 100 h 160" class="path-line" marker-end="url(#arrowhead)"/>
+                    <path d="M395 100 h 160" class="path-line" marker-end="url(#arrowhead)"/>
+                    <!-- Failover path -->
+                    <path d="M600 140 q 0 80 -100 120 l -100 40 q -100 40 -150 -60" fill="none" class="path-line"/>
+                    <path d="M600 140 v 80 c 0,60 -100,80 -250,80 h -255" fill="none" class="path-line" marker-end="url(#arrowhead)"/>
+                     <text x="475" y="270" class="flow-text" text-anchor="middle">20s timeout</text>
+                    <!-- Verification path -->
+                    <path d="M640 100 h 415" class="success-path" marker-end="url(#arrowhead)"/>
+                    <path d="M850 255 v -155 h 205" class="success-path" marker-end="url(#arrowhead)"/>
+                    <text x="770" y="80" class="flow-text" fill="#10b981" font-weight="600">Verify Success</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner matrix -->
+    <section id="partners" class="max-w-7xl mx-auto px-4 py-10">
+        <h2 class="text-xl font-semibold mb-4">Who integrates & in which mode?</h2>
+        <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <table class="min-w-full text-sm">
+                <thead class="bg-slate-100">
+                    <tr>
+                        <th class="text-left px-4 py-3 font-semibold">Partner type</th>
+                        <th class="text-left px-4 py-3 font-semibold">Touchpoint owner</th>
+                        <th class="text-left px-4 py-3 font-semibold">Mode</th>
+                        <th class="text-left px-4 py-3 font-semibold">Who integrates</th>
+                        <th class="text-left px-4 py-3 font-semibold">Key asks</th>
+                    </tr>
+                </thead>
+                <tbody class="text-slate-600">
+                    <tr class="border-t border-slate-200">
+                        <td class="px-4 py-3">New OTP implementer</td>
+                        <td class="px-4 py-3">Seller app</td>
+                        <td class="px-4 py-3">Primary (no SMS)</td>
+                        <td class="px-4 py-3">Seller app (SDK) or BrOtp app</td>
+                        <td class="px-4 py-3">Drop‑in SDK, sample app, sandbox keys</td>
+                    </tr>
+                    <tr class="border-t border-slate-200">
+                        <td class="px-4 py-3">Marketplace (in‑house delivery)</td>
+                        <td class="px-4 py-3">Seller app</td>
+                        <td class="px-4 py-3">Hybrid</td>
+                        <td class="px-4 py-3">Seller app (SDK)</td>
+                        <td class="px-4 py-3">Parallel to SMS, analytics, SLAs</td>
+                    </tr>
+                    <tr class="border-t border-slate-200">
+                        <td class="px-4 py-3">3PL / Courier</td>
+                        <td class="px-4 py-3">3PL app</td>
+                        <td class="px-4 py-3">Hybrid → Primary</td>
+                        <td class="px-4 py-3">3PL app (SDK) + seller webhooks</td>
+                        <td class="px-4 py-3">Multi‑tenant, per‑seller branding</td>
+                    </tr>
+                    <tr class="border-t border-slate-200">
+                        <td class="px-4 py-3">Food/Grocery delivery</td>
+                        <td class="px-4 py-3">Platform app</td>
+                        <td class="px-4 py-3">Primary / Hybrid</td>
+                        <td class="px-4 py-3">Platform app (SDK)</td>
+                        <td class="px-4 py-3">Sub‑1s latency, fallback policy</td>
+                    </tr>
+                    <tr class="border-t border-slate-200">
+                        <td class="px-4 py-3">Returns / Reverse logistics</td>
+                        <td class="px-4 py-3">3PL + Seller</td>
+                        <td class="px-4 py-3">Hybrid → Primary</td>
+                        <td class="px-4 py-3">3PL app (SDK) + seller webhook</td>
+                        <td class="px-4 py-3">Proof‑of‑pickup, audit trail</td>
+                    </tr>
+                    <tr class="border-t border-slate-200">
+                        <td class="px-4 py-3">Field services</td>
+                        <td class="px-4 py-3">Provider app</td>
+                        <td class="px-4 py-3">Primary</td>
+                        <td class="px-4 py-3">Provider app (SDK)</td>
+                        <td class="px-4 py-3">Offline queueing, technician UX</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SDK section -->
+    <section id="sdk" class="max-w-7xl mx-auto px-4 py-10">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <h2 class="text-xl font-semibold">BrOtp SDK</h2>
+            <p class="mt-2 text-sm text-slate-600">Integrate in days, not weeks. Keep your OTP generator—BrOtp replaces delivery (or runs hybrid beside SMS).</p>
+            <div class="grid md:grid-cols-3 gap-6 mt-6">
+                <div>
+                    <h4 class="font-medium">Auth</h4>
+                    <p class="text-sm text-slate-600">SSO or phone+OTP, token storage via OS keystore.</p>
+                </div>
+                <div>
+                    <h4 class="font-medium">Delivery</h4>
+                    <p class="text-sm text-slate-600">Push/in‑app, encrypted at rest, TTL enforced, nominee failover.</p>
+                </div>
+                <div>
+                    <h4 class="font-medium">APIs</h4>
+                    <p class="text-sm text-slate-600">/otp/create, /otp/verify, /nominees/*, webhooks for status.</p>
+                </div>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="#contact" class="rounded-lg bg-emerald-600 text-white px-4 py-2 hover:bg-emerald-700 transition-colors">Request SDK Access</a>
+                <a href="#" class="rounded-lg border border-slate-300 px-4 py-2 hover:border-slate-400 hover:bg-slate-50 transition-colors">Download Sample App</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-7xl mx-auto px-4 py-10">
+        <h2 class="text-xl font-semibold mb-4">FAQ</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <div class="font-medium">Do we need to change our OTP generator?</div>
+                <div class="mt-2 text-sm text-slate-600">No. Keep your generator. Send us the code (or let us generate) and we’ll deliver over the internet; SMS can remain as fallback.</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <div class="font-medium">Who integrates—seller or courier?</div>
+                <div class="mt-2 text-sm text-slate-600">Whoever owns the customer app. If the 3PL owns it, they integrate the SDK; otherwise the seller/platform does. When no app exists, use the BrOtp customer app.</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <div class="font-medium">Is nominee sharing safe?</div>
+                <div class="mt-2 text-sm text-slate-600">Yes—device binding, TTL, per‑business scopes, rate limits, and full audit trail. Optional biometric gate for nominees.</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <div class="font-medium">What about poor connectivity?</div>
+                <div class="mt-2 text-sm text-slate-600">We queue and retry. For offline windows, show the last valid code locally (still honoring TTL) and sync once back online.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 py-14">
+        <div class="bg-emerald-600 text-white rounded-2xl p-8 md:p-10 text-center">
+            <h2 class="text-3xl font-bold">Ready to try BrOtp?</h2>
+            <p class="mt-2 text-emerald-100 max-w-xl mx-auto">Ask for SDK access, a sandbox key, and an integration checklist customized to your stack.</p>
+            <form class="mt-8 max-w-xl mx-auto grid sm:grid-cols-3 gap-3">
+                <input type="text" placeholder="Your name" class="rounded-lg px-4 py-3 text-slate-900 sm:col-span-1" />
+                <input type="email" placeholder="Work email" class="rounded-lg px-4 py-3 text-slate-900 sm:col-span-1" />
+                <button class="rounded-lg bg-slate-900 px-4 py-3 hover:bg-slate-800 transition-colors font-semibold sm:col-span-1">Request access</button>
+            </form>
+            <p class="mt-4 text-sm text-emerald-100">Or write to us at <a href="mailto:hello@example.com" class="underline hover:text-white">hello@example.com</a></p>
+        </div>
+    </section>
+
+    <footer class="max-w-7xl mx-auto px-4 py-10 text-center text-xs text-slate-500">
+        © <script>document.write(new Date().getFullYear())</script> FirstPass · BrOtp — Internet OTP & Nominee Verification
+    </footer>
+</body>
+</html>
